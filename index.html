@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Serenity Beauty Salon – Hyderabad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #C9727A;
+      --blush:   #F7E8E8;
+      --cream:   #FDF6F0;
+      --charcoal:#2C2C2C;
+      --muted:   #7A7A7A;
+      --white:   #FFFFFF;
+      --gold:    #C4962A;
+    }
+
+    body { font-family: 'Inter', sans-serif; color: var(--charcoal); background: var(--white); }
+
+    /* ── NAV ── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%; background: var(--white);
+      box-shadow: 0 1px 12px rgba(0,0,0,0.07); position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--rose); }
+    .logo span { color: var(--charcoal); }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul a { text-decoration: none; color: var(--charcoal); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    nav ul a:hover { color: var(--rose); }
+    .nav-btn {
+      background: var(--rose); color: var(--white); border: none; padding: 10px 22px;
+      border-radius: 25px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background .2s;
+    }
+    .nav-btn:hover { background: #b05a62; }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 70px 6% 60px; background: var(--cream); gap: 40px;
+    }
+    .hero-text { max-width: 520px; }
+    .hero-badge {
+      display: inline-block; background: var(--blush); color: var(--rose);
+      font-size: 0.78rem; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-bottom: 20px;
+    }
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif; font-size: 3rem; line-height: 1.2;
+      color: var(--charcoal); margin-bottom: 18px;
+    }
+    .hero-text h1 span { color: var(--rose); }
+    .hero-text p { font-size: 1.05rem; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--rose); color: var(--white); padding: 13px 28px;
+      border-radius: 28px; font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: background .2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: #b05a62; }
+    .btn-outline {
+      border: 2px solid var(--rose); color: var(--rose); padding: 11px 26px;
+      border-radius: 28px; font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline:hover { background: var(--rose); color: var(--white); }
+    .hero-stats { display: flex; gap: 32px; margin-top: 36px; }
+    .stat { display: flex; flex-direction: column; }
+    .stat strong { font-size: 1.4rem; font-family: 'Playfair Display', serif; color: var(--rose); }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+    .hero-img { width: 45%; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(201,114,122,0.2); }
+    .hero-img img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .hero-img-placeholder {
+      width: 100%; height: 420px;
+      background: linear-gradient(135deg, #f7c5c8 0%, #f9dede 50%, #fde8e8 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 5rem; gap: 12px;
+    }
+    .hero-img-placeholder p { font-size: 1rem; color: var(--rose); font-weight: 500; }
+
+    /* ── ABOUT ── */
+    .about {
+      display: flex; align-items: center; gap: 60px;
+      padding: 80px 6%; background: var(--white);
+    }
+    .about-img-box { width: 42%; flex-shrink: 0; }
+    .about-img-box .img-placeholder {
+      width: 100%; height: 360px; border-radius: 16px;
+      background: linear-gradient(135deg, #fde8e8 0%, #f7c5c8 100%);
+      display: flex; align-items: center; justify-content: center; font-size: 4rem;
+    }
+    .about-text .eyebrow { font-size: 0.78rem; font-weight: 600; color: var(--rose); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.1rem; margin-bottom: 18px; }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+    .about-text a { color: var(--rose); font-weight: 600; text-decoration: none; }
+
+    /* ── SERVICES ── */
+    .services { padding: 80px 6%; background: var(--cream); }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header .eyebrow { font-size: 0.78rem; font-weight: 600; color: var(--rose); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+    .service-card {
+      background: var(--white); border-radius: 16px; padding: 28px 22px; text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform .2s, box-shadow .2s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(201,114,122,0.15); }
+    .service-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .service-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+    .price { font-weight: 700; color: var(--rose); font-size: 0.9rem; }
+
+    /* ── WHY US ── */
+    .why { padding: 80px 6%; background: var(--white); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 48px; }
+    .why-card {
+      background: var(--blush); border-radius: 14px; padding: 28px 24px;
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .why-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .why-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .why-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 80px 6%; background: var(--cream); }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 48px; }
+    .testi-card { background: var(--white); border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .stars { color: #F5A623; font-size: 1.1rem; margin-bottom: 12px; }
+    .testi-card p { font-size: 0.9rem; color: var(--charcoal); line-height: 1.7; font-style: italic; margin-bottom: 18px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 40px; height: 40px; background: var(--rose); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1rem; }
+    .author-info strong { display: block; font-size: 0.9rem; }
+    .author-info span { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── FAQ ── */
+    .faq { padding: 80px 6%; background: var(--white); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+    .faq-item {
+      border: 1px solid #eee; border-radius: 12px; padding: 20px 24px;
+      cursor: pointer; transition: border-color .2s;
+    }
+    .faq-item:hover { border-color: var(--rose); }
+    .faq-item h4 { font-size: 0.9rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .faq-item h4 span { color: var(--rose); font-size: 1.2rem; }
+    .faq-ans { font-size: 0.85rem; color: var(--muted); margin-top: 10px; line-height: 1.7; display: none; }
+    .faq-item.open .faq-ans { display: block; }
+    .faq-item.open h4 span { transform: rotate(45deg); display: inline-block; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--rose) 0%, #a0484f 100%);
+      padding: 60px 6%; display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap;
+    }
+    .cta-banner-icon { font-size: 3.5rem; }
+    .cta-banner-text h2 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--white); margin-bottom: 8px; }
+    .cta-banner-text p { color: rgba(255,255,255,0.85); font-size: 0.95rem; }
+    .btn-white {
+      background: var(--white); color: var(--rose); padding: 14px 32px;
+      border-radius: 30px; font-weight: 700; font-size: 0.95rem; text-decoration: none;
+      white-space: nowrap; transition: transform .2s;
+    }
+    .btn-white:hover { transform: scale(1.04); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal); color: rgba(255,255,255,0.8);
+      padding: 50px 6% 24px; display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .footer-brand .logo { color: var(--rose); font-size: 1.3rem; margin-bottom: 12px; display: block; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.6); }
+    footer h4 { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 8px; font-size: 0.85rem; }
+    footer ul li a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color .2s; }
+    footer ul li a:hover { color: var(--rose); }
+    .footer-bottom {
+      background: var(--charcoal); text-align: center;
+      padding: 16px 6%; border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.82rem; color: rgba(255,255,255,0.45);
+    }
+    .social-links { display: flex; gap: 12px; margin-top: 10px; }
+    .social-links a {
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+      color: white; text-decoration: none; transition: background .2s;
+    }
+    .social-links a:hover { background: var(--rose); }
+
+    @media(max-width: 768px) {
+      .hero { flex-direction: column; padding: 40px 5%; }
+      .hero-img { width: 100%; }
+      .hero-text h1 { font-size: 2rem; }
+      .about { flex-direction: column; }
+      .about-img-box { width: 100%; }
+      .faq-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Serenity <span>Beauty Salon</span></div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#faq">FAQs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-btn">Book Appointment</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-badge">✨ Trusted Beauty Care in Hyderabad</div>
+    <h1>Your Beauty Deserves <span>Expert Care</span></h1>
+    <p>Hyderabad's most-loved beauty salon — crafted for women who deserve the best. Premium services, expert stylists, and a space where you truly unwind.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">📅 Book Appointment</a>
+      <a href="tel:+919876543210" class="btn-outline">📞 Call Now</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>10+</strong><span>Years Experience</span></div>
+      <div class="stat"><strong>5000+</strong><span>Happy Clients</span></div>
+      <div class="stat"><strong>4.9★</strong><span>Rated Salon</span></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <div class="hero-img-placeholder">
+      💆‍♀️
+      <p>Premium Salon Experience</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-box">
+    <div class="img-placeholder">🌸</div>
+  </div>
+  <div class="about-text">
+    <div class="eyebrow">About Us</div>
+    <h2>About Serenity Beauty Salon</h2>
+    <p>At Serenity Beauty Salon, we believe every woman deserves to feel extraordinary. For over 10 years, we have delivered high-quality beauty care to women across Hyderabad.</p>
+    <p>Our expert stylists and beauty professionals use premium products and the latest techniques to bring out your natural glow — whether it's a quick touch-up or a complete makeover.</p>
+    <a href="#services">Explore Our Services →</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="eyebrow">Our Services</div>
+    <h2>Comprehensive Beauty Solutions</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💇‍♀️</div>
+      <h3>Hair Care</h3>
+      <p>From nourishing treatments to stunning cuts and vibrant colours, our experts transform your look with precision and care.</p>
+      <div class="price">₹299 – ₹2,999</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌸</div>
+      <h3>Skin Care</h3>
+      <p>Customized facial and skin treatments tailored to your skin type, leaving you radiant and refreshed.</p>
+      <div class="price">₹499 – ₹3,499</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👰</div>
+      <h3>Bridal Makeup</h3>
+      <p>Your big day deserves flawless beauty. Our bridal artists craft a timeless, camera-ready look that lasts all day.</p>
+      <div class="price">₹5,000 – ₹25,000</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <h3>Nail Art</h3>
+      <p>Express yourself with creative, long-lasting nail designs. From minimalist to bold — we bring your vision to life.</p>
+      <div class="price">₹199 – ₹1,499</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪷</div>
+      <h3>Waxing</h3>
+      <p>Smooth, clean, and gentle waxing services using premium wax for a comfortable experience and long-lasting results.</p>
+      <div class="price">₹99 – ₹999</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧖‍♀️</div>
+      <h3>Spa & Massage</h3>
+      <p>Relax your mind and body with our rejuvenating spa treatments designed to melt away stress and tension.</p>
+      <div class="price">₹799 – ₹4,999</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-header">
+    <div class="eyebrow">Why Choose Us</div>
+    <h2>Why Choose Serenity Beauty Salon?</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">✨</div>
+      <div>
+        <h3>Expert Stylists</h3>
+        <p>Our trained professionals bring years of experience and passion to every single appointment.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <div>
+        <h3>Premium Products</h3>
+        <p>We use only top-quality, skin-safe products that give lasting, beautiful results every time.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💆</div>
+      <div>
+        <h3>Relaxing Experience</h3>
+        <p>Step into a calm, luxurious space designed to refresh your mind, body, and spirit.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div>
+        <h3>Affordable Pricing</h3>
+        <p>Quality beauty care that fits your budget — no compromises on results or experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header">
+    <div class="eyebrow">Testimonials</div>
+    <h2>What Our Clients Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"The stylists were professional, friendly, and made my experience completely magical. Best salon in Hyderabad!"</p>
+      <div class="testi-author">
+        <div class="avatar">P</div>
+        <div class="author-info"><strong>Priya S.</strong><span>Regular Client</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Excellent service and such a relaxing atmosphere. My bridal makeup was absolutely perfect. Highly recommended!"</p>
+      <div class="testi-author">
+        <div class="avatar">R</div>
+        <div class="author-info"><strong>Rahini K.</strong><span>Bridal Client</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"My skin transformation exceeded all my expectations. The facial treatment was outstanding. Fantastic experience!"</p>
+      <div class="testi-author">
+        <div class="avatar">S</div>
+        <div class="author-info"><strong>Sneha R.</strong><span>Skin Care Client</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-header">
+    <div class="eyebrow">FAQs</div>
+    <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <h4>Do I need to book an appointment in advance? <span>+</span></h4>
+      <div class="faq-ans">Yes, we recommend booking at least 24 hours in advance to secure your preferred time slot. Walk-ins are welcome based on availability.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <h4>Do you offer emergency or same-day bookings? <span>+</span></h4>
+      <div class="faq-ans">Yes! Call us directly and we'll do our best to accommodate same-day requests based on stylist availability.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <h4>What products do you use for skin treatments? <span>+</span></h4>
+      <div class="faq-ans">We use only premium, dermatologist-tested, and skin-safe products suitable for all skin types including sensitive skin.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <h4>Do you offer bridal packages? <span>+</span></h4>
+      <div class="faq-ans">Absolutely! We offer customized bridal packages covering makeup, hair, skin prep, and nail art. Contact us for a personalized quote.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="contact">
+  <div class="cta-banner-icon">💄</div>
+  <div class="cta-banner-text">
+    <h2>Ready to Glow? Book Your Slot Today!</h2>
+    <p>Limited appointments available — experience Hyderabad's finest salon. Your best look is one booking away.</p>
+  </div>
+  <a href="tel:+919876543210" class="btn-white">📅 Book My Appointment</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="logo">Serenity <span style="color:white">Beauty Salon</span></span>
+    <p>Creating beautiful smiles with personalized care and premium beauty treatments in Hyderabad.</p>
+    <div class="social-links">
+      <a href="#">f</a>
+      <a href="#">in</a>
+      <a href="#">📸</a>
+      <a href="#">💬</a>
+    </div>
+  </div>
+  <div>
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#faq">FAQs</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Our Services</h4>
+    <ul>
+      <li><a href="#">Hair Care</a></li>
+      <li><a href="#">Skin Care</a></li>
+      <li><a href="#">Bridal Makeup</a></li>
+      <li><a href="#">Nail Art</a></li>
+      <li><a href="#">Waxing</a></li>
+      <li><a href="#">Spa & Massage</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contact Us</h4>
+    <ul>
+      <li><a href="#">📍 123 Jubilee Hills Road, Hyderabad – 500033</a></li>
+      <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+      <li><a href="mailto:info@serenitybeauty.com">✉️ info@serenitybeauty.com</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">© 2024 Serenity Beauty Salon. All Rights Reserved.</div>
+
+<script>
+  function toggleFaq(el) {
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
