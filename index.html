@@ -18,6 +18,7 @@
       --gold:    #C4962A;
     }
 
+    html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; color: var(--charcoal); background: var(--white); }
 
     /* ── NAV ── */
@@ -29,13 +30,14 @@
     .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--rose); }
     .logo span { color: var(--charcoal); }
     nav ul { list-style: none; display: flex; gap: 32px; }
-    nav ul a { text-decoration: none; color: var(--charcoal); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    nav ul a { text-decoration: none; color: var(--charcoal); font-size: 0.9rem; font-weight: 500; transition: color .2s; cursor: pointer; }
     nav ul a:hover { color: var(--rose); }
     .nav-btn {
       background: var(--rose); color: var(--white); border: none; padding: 10px 22px;
       border-radius: 25px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background .2s;
     }
     .nav-btn:hover { background: #b05a62; }
+    .nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--rose); }
 
     /* ── HERO ── */
     .hero {
@@ -58,12 +60,14 @@
       background: var(--rose); color: var(--white); padding: 13px 28px;
       border-radius: 28px; font-weight: 600; font-size: 0.95rem; text-decoration: none;
       transition: background .2s; display: inline-flex; align-items: center; gap: 8px;
+      border: none; cursor: pointer;
     }
     .btn-primary:hover { background: #b05a62; }
     .btn-outline {
       border: 2px solid var(--rose); color: var(--rose); padding: 11px 26px;
       border-radius: 28px; font-weight: 600; font-size: 0.95rem; text-decoration: none;
       transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+      background: none; cursor: pointer;
     }
     .btn-outline:hover { background: var(--rose); color: var(--white); }
     .hero-stats { display: flex; gap: 32px; margin-top: 36px; }
@@ -94,7 +98,7 @@
     .about-text .eyebrow { font-size: 0.78rem; font-weight: 600; color: var(--rose); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
     .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.1rem; margin-bottom: 18px; }
     .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
-    .about-text a { color: var(--rose); font-weight: 600; text-decoration: none; }
+    .about-text a { color: var(--rose); font-weight: 600; text-decoration: none; cursor: pointer; }
 
     /* ── SERVICES ── */
     .services { padding: 80px 6%; background: var(--cream); }
@@ -105,23 +109,65 @@
     .service-card {
       background: var(--white); border-radius: 16px; padding: 28px 22px; text-align: center;
       box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
     }
     .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(201,114,122,0.15); }
     .service-icon { font-size: 2.2rem; margin-bottom: 14px; }
     .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
     .service-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
-    .price { font-weight: 700; color: var(--rose); font-size: 0.9rem; }
+    .price { font-weight: 700; color: var(--rose); font-size: 0.9rem; margin-bottom: 14px; }
+    .service-book-btn {
+      background: var(--blush); color: var(--rose); border: none; padding: 8px 18px;
+      border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background .2s;
+    }
+    .service-book-btn:hover { background: var(--rose); color: var(--white); }
+
+    /* ── GALLERY ── */
+    .gallery { padding: 80px 6%; background: var(--white); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-top: 48px; }
+    .gallery-item {
+      height: 200px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem; cursor: pointer; transition: transform .25s; position: relative; overflow: hidden;
+    }
+    .gallery-item:hover { transform: scale(1.04); }
+    .gallery-item span.label {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 10px;
+      background: rgba(0,0,0,0.35); color: white; font-size: 0.78rem; font-weight: 600;
+    }
+    .g1 { background: linear-gradient(135deg,#f7c5c8,#f9dede); }
+    .g2 { background: linear-gradient(135deg,#fde8e8,#f3b9be); }
+    .g3 { background: linear-gradient(135deg,#eec4cb,#fbe2e2); }
+    .g4 { background: linear-gradient(135deg,#f9d9d2,#f5b8c0); }
+    .g5 { background: linear-gradient(135deg,#f6d4d9,#f0bcc4); }
+    .g6 { background: linear-gradient(135deg,#fbe5e1,#f4bcc2); }
+    .g7 { background: linear-gradient(135deg,#f3c9cf,#fae2de); }
+    .g8 { background: linear-gradient(135deg,#f8dbdc,#eec0c8); }
 
     /* ── WHY US ── */
-    .why { padding: 80px 6%; background: var(--white); }
+    .why { padding: 80px 6%; background: var(--cream); }
     .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 48px; }
     .why-card {
-      background: var(--blush); border-radius: 14px; padding: 28px 24px;
+      background: var(--white); border-radius: 14px; padding: 28px 24px;
       display: flex; gap: 16px; align-items: flex-start;
     }
     .why-icon { font-size: 1.8rem; flex-shrink: 0; }
     .why-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
     .why-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── TEAM ── */
+    .team { padding: 80px 6%; background: var(--white); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 48px; }
+    .team-card { text-align: center; cursor: pointer; }
+    .team-avatar {
+      width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 14px;
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      display: flex; align-items: center; justify-content: center; color: white;
+      font-size: 1.6rem; font-weight: 700; font-family: 'Playfair Display', serif;
+      transition: transform .2s;
+    }
+    .team-card:hover .team-avatar { transform: scale(1.08); }
+    .team-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .team-card span { font-size: 0.8rem; color: var(--rose); }
 
     /* ── TESTIMONIALS ── */
     .testimonials { padding: 80px 6%; background: var(--cream); }
@@ -143,10 +189,10 @@
     }
     .faq-item:hover { border-color: var(--rose); }
     .faq-item h4 { font-size: 0.9rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
-    .faq-item h4 span { color: var(--rose); font-size: 1.2rem; }
-    .faq-ans { font-size: 0.85rem; color: var(--muted); margin-top: 10px; line-height: 1.7; display: none; }
-    .faq-item.open .faq-ans { display: block; }
-    .faq-item.open h4 span { transform: rotate(45deg); display: inline-block; }
+    .faq-item h4 span { color: var(--rose); font-size: 1.2rem; transition: transform .2s; }
+    .faq-ans { font-size: 0.85rem; color: var(--muted); margin-top: 0; line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height .25s ease, margin-top .25s ease; }
+    .faq-item.open .faq-ans { max-height: 200px; margin-top: 10px; }
+    .faq-item.open h4 span { transform: rotate(45deg); }
 
     /* ── CTA BANNER ── */
     .cta-banner {
@@ -159,7 +205,7 @@
     .btn-white {
       background: var(--white); color: var(--rose); padding: 14px 32px;
       border-radius: 30px; font-weight: 700; font-size: 0.95rem; text-decoration: none;
-      white-space: nowrap; transition: transform .2s;
+      white-space: nowrap; transition: transform .2s; border: none; cursor: pointer;
     }
     .btn-white:hover { transform: scale(1.04); }
 
@@ -174,7 +220,7 @@
     footer h4 { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 14px; }
     footer ul { list-style: none; }
     footer ul li { margin-bottom: 8px; font-size: 0.85rem; }
-    footer ul li a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color .2s; }
+    footer ul li a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color .2s; cursor: pointer; }
     footer ul li a:hover { color: var(--rose); }
     .footer-bottom {
       background: var(--charcoal); text-align: center;
@@ -189,6 +235,70 @@
     }
     .social-links a:hover { background: var(--rose); }
 
+    /* ── BACK TO TOP ── */
+    .to-top {
+      position: fixed; bottom: 26px; right: 26px; width: 46px; height: 46px;
+      background: var(--rose); color: white; border-radius: 50%; border: none;
+      font-size: 1.1rem; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      display: none; align-items: center; justify-content: center; z-index: 90;
+    }
+    .to-top.show { display: flex; }
+
+    /* ── MODAL (BOOKING) ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(44,44,44,0.55);
+      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: var(--white); border-radius: 18px; padding: 36px; max-width: 460px; width: 100%;
+      max-height: 90vh; overflow-y: auto; position: relative; animation: pop .25s ease;
+    }
+    @keyframes pop { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-close {
+      position: absolute; top: 16px; right: 18px; background: none; border: none;
+      font-size: 1.3rem; cursor: pointer; color: var(--muted);
+    }
+    .modal-box h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 6px; color: var(--charcoal); }
+    .modal-box .modal-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--charcoal); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid #eee; border-radius: 10px;
+      font-size: 0.9rem; font-family: 'Inter', sans-serif; color: var(--charcoal); transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--rose);
+    }
+    .form-row { display: flex; gap: 12px; }
+    .form-row .form-group { flex: 1; }
+    .modal-submit {
+      width: 100%; background: var(--rose); color: white; border: none; padding: 13px;
+      border-radius: 28px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background .2s;
+      margin-top: 6px;
+    }
+    .modal-submit:hover { background: #b05a62; }
+    .success-box { text-align: center; padding: 10px 0 0; }
+    .success-icon { font-size: 3rem; margin-bottom: 14px; }
+    .success-box h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 8px; }
+    .success-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      display: none; align-items: center; justify-content: center; z-index: 1000;
+    }
+    .lightbox-overlay.show { display: flex; }
+    .lightbox-content {
+      width: 320px; height: 320px; border-radius: 18px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-size: 5rem; position: relative; gap: 10px;
+    }
+    .lightbox-content p { font-size: 1rem; color: white; background: rgba(0,0,0,0.4); padding: 6px 18px; border-radius: 20px; }
+    .lightbox-close {
+      position: absolute; top: -44px; right: 0; background: none; border: none;
+      color: white; font-size: 1.8rem; cursor: pointer;
+    }
+
     @media(max-width: 768px) {
       .hero { flex-direction: column; padding: 40px 5%; }
       .hero-img { width: 100%; }
@@ -197,7 +307,10 @@
       .about-img-box { width: 100%; }
       .faq-grid { grid-template-columns: 1fr; }
       footer { grid-template-columns: 1fr 1fr; }
-      nav ul { display: none; }
+      nav ul { display: none; position: absolute; top: 64px; left: 0; right: 0; background: white; flex-direction: column; padding: 20px 6%; box-shadow: 0 8px 20px rgba(0,0,0,0.08); gap: 18px; }
+      nav ul.show { display: flex; }
+      .nav-toggle { display: block; }
+      .form-row { flex-direction: column; gap: 0; }
     }
   </style>
 </head>
@@ -206,15 +319,18 @@
 <!-- NAV -->
 <nav>
   <div class="logo">Serenity <span>Beauty Salon</span></div>
-  <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#testimonials">Testimonials</a></li>
-    <li><a href="#faq">FAQs</a></li>
-    <li><a href="#contact">Contact</a></li>
+  <ul id="navLinks">
+    <li><a onclick="closeNav()" href="#home">Home</a></li>
+    <li><a onclick="closeNav()" href="#about">About</a></li>
+    <li><a onclick="closeNav()" href="#services">Services</a></li>
+    <li><a onclick="closeNav()" href="#gallery">Gallery</a></li>
+    <li><a onclick="closeNav()" href="#team">Team</a></li>
+    <li><a onclick="closeNav()" href="#testimonials">Testimonials</a></li>
+    <li><a onclick="closeNav()" href="#faq">FAQs</a></li>
+    <li><a onclick="closeNav()" href="#contact">Contact</a></li>
   </ul>
-  <button class="nav-btn">Book Appointment</button>
+  <button class="nav-btn" onclick="openBooking()">Book Appointment</button>
+  <button class="nav-toggle" onclick="toggleNav()">☰</button>
 </nav>
 
 <!-- HERO -->
@@ -224,7 +340,7 @@
     <h1>Your Beauty Deserves <span>Expert Care</span></h1>
     <p>Hyderabad's most-loved beauty salon — crafted for women who deserve the best. Premium services, expert stylists, and a space where you truly unwind.</p>
     <div class="hero-btns">
-      <a href="#contact" class="btn-primary">📅 Book Appointment</a>
+      <button class="btn-primary" onclick="openBooking()">📅 Book Appointment</button>
       <a href="tel:+919876543210" class="btn-outline">📞 Call Now</a>
     </div>
     <div class="hero-stats">
@@ -251,7 +367,7 @@
     <h2>About Serenity Beauty Salon</h2>
     <p>At Serenity Beauty Salon, we believe every woman deserves to feel extraordinary. For over 10 years, we have delivered high-quality beauty care to women across Hyderabad.</p>
     <p>Our expert stylists and beauty professionals use premium products and the latest techniques to bring out your natural glow — whether it's a quick touch-up or a complete makeover.</p>
-    <a href="#services">Explore Our Services →</a>
+    <a onclick="document.getElementById('services').scrollIntoView()">Explore Our Services →</a>
   </div>
 </section>
 
@@ -267,37 +383,61 @@
       <h3>Hair Care</h3>
       <p>From nourishing treatments to stunning cuts and vibrant colours, our experts transform your look with precision and care.</p>
       <div class="price">₹299 – ₹2,999</div>
+      <button class="service-book-btn" onclick="openBooking('Hair Care')">Book This</button>
     </div>
     <div class="service-card">
       <div class="service-icon">🌸</div>
       <h3>Skin Care</h3>
       <p>Customized facial and skin treatments tailored to your skin type, leaving you radiant and refreshed.</p>
       <div class="price">₹499 – ₹3,499</div>
+      <button class="service-book-btn" onclick="openBooking('Skin Care')">Book This</button>
     </div>
     <div class="service-card">
       <div class="service-icon">👰</div>
       <h3>Bridal Makeup</h3>
       <p>Your big day deserves flawless beauty. Our bridal artists craft a timeless, camera-ready look that lasts all day.</p>
       <div class="price">₹5,000 – ₹25,000</div>
+      <button class="service-book-btn" onclick="openBooking('Bridal Makeup')">Book This</button>
     </div>
     <div class="service-card">
       <div class="service-icon">💅</div>
       <h3>Nail Art</h3>
       <p>Express yourself with creative, long-lasting nail designs. From minimalist to bold — we bring your vision to life.</p>
       <div class="price">₹199 – ₹1,499</div>
+      <button class="service-book-btn" onclick="openBooking('Nail Art')">Book This</button>
     </div>
     <div class="service-card">
       <div class="service-icon">🪷</div>
       <h3>Waxing</h3>
       <p>Smooth, clean, and gentle waxing services using premium wax for a comfortable experience and long-lasting results.</p>
       <div class="price">₹99 – ₹999</div>
+      <button class="service-book-btn" onclick="openBooking('Waxing')">Book This</button>
     </div>
     <div class="service-card">
       <div class="service-icon">🧖‍♀️</div>
       <h3>Spa & Massage</h3>
       <p>Relax your mind and body with our rejuvenating spa treatments designed to melt away stress and tension.</p>
       <div class="price">₹799 – ₹4,999</div>
+      <button class="service-book-btn" onclick="openBooking('Spa & Massage')">Book This</button>
     </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-header">
+    <div class="eyebrow">Gallery</div>
+    <h2>A Glimpse Inside Serenity</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item g1" onclick="openLightbox('💇‍♀️','Hair Styling Studio')">💇‍♀️<span class="label">Hair Styling Studio</span></div>
+    <div class="gallery-item g2" onclick="openLightbox('🌸','Facial Care Suite')">🌸<span class="label">Facial Care Suite</span></div>
+    <div class="gallery-item g3" onclick="openLightbox('👰','Bridal Lounge')">👰<span class="label">Bridal Lounge</span></div>
+    <div class="gallery-item g4" onclick="openLightbox('💅','Nail Art Bar')">💅<span class="label">Nail Art Bar</span></div>
+    <div class="gallery-item g5" onclick="openLightbox('🪷','Waxing Room')">🪷<span class="label">Waxing Room</span></div>
+    <div class="gallery-item g6" onclick="openLightbox('🧖‍♀️','Spa Retreat')">🧖‍♀️<span class="label">Spa Retreat</span></div>
+    <div class="gallery-item g7" onclick="openLightbox('🛋️','Reception Lounge')">🛋️<span class="label">Reception Lounge</span></div>
+    <div class="gallery-item g8" onclick="openLightbox('✨','Makeup Station')">✨<span class="label">Makeup Station</span></div>
   </div>
 </section>
 
@@ -335,6 +475,36 @@
         <h3>Affordable Pricing</h3>
         <p>Quality beauty care that fits your budget — no compromises on results or experience.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="section-header">
+    <div class="eyebrow">Meet The Team</div>
+    <h2>Our Expert Beauty Artists</h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card" onclick="openBooking('Hair Care', 'Anjali Mehta')">
+      <div class="team-avatar">AM</div>
+      <h3>Anjali Mehta</h3>
+      <span>Senior Hair Stylist</span>
+    </div>
+    <div class="team-card" onclick="openBooking('Bridal Makeup', 'Kavya Reddy')">
+      <div class="team-avatar">KR</div>
+      <h3>Kavya Reddy</h3>
+      <span>Bridal Makeup Artist</span>
+    </div>
+    <div class="team-card" onclick="openBooking('Skin Care', 'Divya Nair')">
+      <div class="team-avatar">DN</div>
+      <h3>Divya Nair</h3>
+      <span>Skin Care Specialist</span>
+    </div>
+    <div class="team-card" onclick="openBooking('Nail Art', 'Sara Iqbal')">
+      <div class="team-avatar">SI</div>
+      <h3>Sara Iqbal</h3>
+      <span>Nail Art Designer</span>
     </div>
   </div>
 </section>
@@ -396,6 +566,14 @@
       <h4>Do you offer bridal packages? <span>+</span></h4>
       <div class="faq-ans">Absolutely! We offer customized bridal packages covering makeup, hair, skin prep, and nail art. Contact us for a personalized quote.</div>
     </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <h4>What is your cancellation policy? <span>+</span></h4>
+      <div class="faq-ans">You can reschedule or cancel up to 4 hours before your appointment free of charge. Late cancellations may incur a small fee.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <h4>Do you accept card and UPI payments? <span>+</span></h4>
+      <div class="faq-ans">Yes, we accept cash, all major cards, and UPI payments including GPay, PhonePe, and Paytm.</div>
+    </div>
   </div>
 </section>
 
@@ -406,7 +584,7 @@
     <h2>Ready to Glow? Book Your Slot Today!</h2>
     <p>Limited appointments available — experience Hyderabad's finest salon. Your best look is one booking away.</p>
   </div>
-  <a href="tel:+919876543210" class="btn-white">📅 Book My Appointment</a>
+  <button class="btn-white" onclick="openBooking()">📅 Book My Appointment</button>
 </section>
 
 <!-- FOOTER -->
@@ -434,12 +612,12 @@
   <div>
     <h4>Our Services</h4>
     <ul>
-      <li><a href="#">Hair Care</a></li>
-      <li><a href="#">Skin Care</a></li>
-      <li><a href="#">Bridal Makeup</a></li>
-      <li><a href="#">Nail Art</a></li>
-      <li><a href="#">Waxing</a></li>
-      <li><a href="#">Spa & Massage</a></li>
+      <li><a onclick="openBooking('Hair Care')">Hair Care</a></li>
+      <li><a onclick="openBooking('Skin Care')">Skin Care</a></li>
+      <li><a onclick="openBooking('Bridal Makeup')">Bridal Makeup</a></li>
+      <li><a onclick="openBooking('Nail Art')">Nail Art</a></li>
+      <li><a onclick="openBooking('Waxing')">Waxing</a></li>
+      <li><a onclick="openBooking('Spa & Massage')">Spa & Massage</a></li>
     </ul>
   </div>
   <div>
@@ -453,10 +631,152 @@
 </footer>
 <div class="footer-bottom">© 2024 Serenity Beauty Salon. All Rights Reserved.</div>
 
+<!-- BACK TO TOP -->
+<button class="to-top" id="toTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingOverlay" onclick="if(event.target===this) closeBooking()">
+  <div class="modal-box" id="bookingBox">
+    <button class="modal-close" onclick="closeBooking()">✕</button>
+    <div id="bookingFormWrap">
+      <h2>Book Your Appointment</h2>
+      <p class="modal-sub">Fill in your details and we'll confirm your slot shortly.</p>
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="form-group">
+          <label for="bName">Full Name</label>
+          <input type="text" id="bName" required placeholder="Your name"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bPhone">Phone Number</label>
+            <input type="tel" id="bPhone" required placeholder="98765 43210"/>
+          </div>
+          <div class="form-group">
+            <label for="bEmail">Email</label>
+            <input type="email" id="bEmail" placeholder="you@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bService">Service</label>
+          <select id="bService" required>
+            <option value="">Select a service</option>
+            <option>Hair Care</option>
+            <option>Skin Care</option>
+            <option>Bridal Makeup</option>
+            <option>Nail Art</option>
+            <option>Waxing</option>
+            <option>Spa & Massage</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bDate">Preferred Date</label>
+            <input type="date" id="bDate" required/>
+          </div>
+          <div class="form-group">
+            <label for="bTime">Preferred Time</label>
+            <input type="time" id="bTime" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bStylist">Preferred Stylist (optional)</label>
+          <input type="text" id="bStylist" placeholder="Any stylist"/>
+        </div>
+        <div class="form-group">
+          <label for="bNotes">Notes (optional)</label>
+          <textarea id="bNotes" rows="2" placeholder="Anything we should know?"></textarea>
+        </div>
+        <button type="submit" class="modal-submit">Confirm Booking</button>
+      </form>
+    </div>
+    <div class="success-box" id="successBox" style="display:none;">
+      <div class="success-icon">🎉</div>
+      <h3>Booking Request Sent!</h3>
+      <p id="successDetails">We'll call you shortly to confirm your appointment.</p>
+      <button class="modal-submit" style="margin-top:20px;" onclick="closeBooking()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightboxOverlay" onclick="if(event.target===this) closeLightbox()">
+  <div class="lightbox-content" id="lightboxContent">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  </div>
+</div>
+
 <script>
+  // ── FAQ ──
   function toggleFaq(el) {
     el.classList.toggle('open');
   }
+
+  // ── MOBILE NAV ──
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('show');
+  }
+  function closeNav() {
+    document.getElementById('navLinks').classList.remove('show');
+  }
+
+  // ── BACK TO TOP ──
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('toTopBtn');
+    if (window.scrollY > 500) btn.classList.add('show');
+    else btn.classList.remove('show');
+  });
+
+  // ── BOOKING MODAL ──
+  function openBooking(service, stylist) {
+    document.getElementById('bookingOverlay').classList.add('show');
+    document.getElementById('bookingFormWrap').style.display = 'block';
+    document.getElementById('successBox').style.display = 'none';
+    document.getElementById('bookingForm').reset();
+    if (service) document.getElementById('bService').value = service;
+    if (stylist) document.getElementById('bStylist').value = stylist;
+    // default min date = today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('bDate').min = today;
+    document.body.style.overflow = 'hidden';
+    closeNav();
+  }
+  function closeBooking() {
+    document.getElementById('bookingOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  function submitBooking(e) {
+    e.preventDefault();
+    const name = document.getElementById('bName').value;
+    const service = document.getElementById('bService').value;
+    const date = document.getElementById('bDate').value;
+    const time = document.getElementById('bTime').value;
+    document.getElementById('bookingFormWrap').style.display = 'none';
+    document.getElementById('successBox').style.display = 'block';
+    document.getElementById('successDetails').textContent =
+      `Thanks ${name}! Your ${service} appointment request for ${date} at ${time} has been received. We'll call you shortly to confirm.`;
+  }
+
+  // ── LIGHTBOX (GALLERY) ──
+  function openLightbox(emoji, label) {
+    const content = document.getElementById('lightboxContent');
+    content.innerHTML = `<button class="lightbox-close" onclick="closeLightbox()">✕</button>${emoji}<p>${label}</p>`;
+    content.style.background = 'linear-gradient(135deg,#f7c5c8,#f9dede)';
+    document.getElementById('lightboxOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightboxOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  // ── ESC KEY CLOSES MODALS ──
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeBooking();
+      closeLightbox();
+      closeNav();
+    }
+  });
 </script>
 </body>
 </html>
